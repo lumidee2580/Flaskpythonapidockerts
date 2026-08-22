@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dockerts"
+dynamic = ["version"]
+description = "A simple, buildable Python project ready for containerization."
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "you@example.com"}
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "rich>=13.0.0",
+]
+
+[project.scripts]
+dockerts = "dockerts.main:main"
+
+[tool.hatch.version]
+path = "src/dockerts/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dockerts"]
